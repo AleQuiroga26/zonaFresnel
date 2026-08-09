@@ -1,59 +1,333 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Informacion sobre frecuencias</title>
-  <link rel="stylesheet" href="/style/informacion.css">
-</head>
-<body>
-  <nav class="navbar">
-    <ul>
-      <li><a href="index.html">Calculadora</a></li>
-      <li><a href="historial.html">Historial</a></li>
-      <li><a href="informacion.html" class="activo">Información</a></li>
-    </ul>
-  </nav>
+<html lang="es">
 
-  <div class="contenedor">
-    <main class="contenido">
-      <section>
-        <h1>Información sobre Enlaces Inalámbricos</h1>
-        
-        <h2>📡 Frecuencias comunes y sus aplicaciones</h2>
-        <p>Las señales inalámbricas se transmiten en diferentes bandas de frecuencia, cada una con características particulares:</p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información - Zona de Fresnel</title>
+
+    <link rel="stylesheet" href="/style/informacion.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
         <ul>
-          <li><strong>2.4 GHz:</strong> Muy usada en Wi-Fi doméstico. Tiene buena penetración, pero más interferencia.</li>
-          <li><strong>5 GHz:</strong> Más rápida, pero con menor alcance. Menos interferencias.</li>
-          <li><strong>24/28 GHz:</strong> Usada en enlaces punto a punto y 5G mmWave. Alta velocidad, corto alcance.</li>
-          <li><strong>60 GHz:</strong> Alta capacidad de datos, ideal para distancias cortas sin obstáculos.</li>
+            <li><a href="index.html">Calculadora</a></li>
+            <li><a href="historial.html">Historial</a></li>
+            <li><a href="informacion.html" class="activo">Información</a></li>
         </ul>
-    
-        <h2>🌐 ¿Qué es la Zona de Fresnel?</h2>
-        <p>Es una zona elíptica imaginaria entre dos antenas que debe mantenerse lo más libre posible de obstáculos. Su despeje es clave para evitar pérdidas de señal. Aunque no tiene que estar 100% libre, se recomienda al menos un <strong>60% de despeje</strong>.</p>
-    
-        <img src="/img/antena2.png" alt="Zona de Fresnel"  class="img-responsive">
-    
-        <h2>📏 Distancia entre antenas</h2>
-        <p>La distancia entre antenas afecta el diseño del enlace:</p>
-        <ul>
-          <li><strong>Mayor distancia:</strong> Requiere más potencia y mejor visibilidad.</li>
-          <li><strong>Obstáculos en el camino:</strong> Interrumpen la zona de Fresnel y degradan la señal.</li>
-        </ul>
-        <p>Se recomienda usar la fórmula de Fresnel para calcular el radio necesario y asegurar que el terreno, edificios o árboles no obstruyan la zona crítica.</p>
-    
-        <h2>⚠️ Problemas comunes en enlaces inalámbricos</h2>
-        <ul>
-          <li><strong>Interferencias:</strong> Otras redes o dispositivos pueden afectar la señal.</li>
-          <li><strong>Mala alineación:</strong> Si las antenas no están bien orientadas, la potencia de señal cae drásticamente.</li>
-          <li><strong>Obstáculos:</strong> Árboles, edificios o incluso lluvia intensa pueden causar pérdidas.</li>
-          <li><strong>Mal cálculo de distancia o altura:</strong> Puede generar una zona de Fresnel parcialmente obstruida.</li>
-        </ul>
-    
-        <p>💡 Una buena planificación garantiza una conexión estable y eficiente.</p>
-      </section>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+
+    <header class="hero">
+
+        <div class="heroContenido">
+
+            <i class="fa-solid fa-tower-broadcast heroIcon"></i>
+
+            <h1>Información sobre Enlaces Inalámbricos</h1>
+
+            <p>
+                Aprendé qué es la Zona de Fresnel, cómo funcionan las frecuencias
+                inalámbricas y cuáles son los factores más importantes para lograr
+                enlaces estables y eficientes.
+            </p>
+
+            <a href="index.html">
+                <button>
+                    <i class="fa-solid fa-calculator"></i>
+                    Ir a la Calculadora
+                </button>
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- ================= CONTENIDO ================= -->
+
+    <main class="contenedor">
+
+        <!-- CARD 1 -->
+
+        <section class="card">
+
+            <h2>
+                <i class="fa-solid fa-wifi"></i>
+                Frecuencias más utilizadas
+            </h2>
+
+            <p>
+
+                Las redes inalámbricas utilizan diferentes bandas de frecuencia.
+                Cada una posee características particulares relacionadas con
+                alcance, velocidad e interferencias.
+
+            </p>
+
+            <div class="gridFrecuencias">
+
+                <div class="frecuencia">
+                    <h3>2.4 GHz</h3>
+                    <p>Excelente alcance. Muy utilizada en hogares.</p>
+                </div>
+
+                <div class="frecuencia">
+                    <h3>5 GHz</h3>
+                    <p>Mayor velocidad y menor interferencia.</p>
+                </div>
+
+                <div class="frecuencia">
+                    <h3>24 / 28 GHz</h3>
+                    <p>Enlaces de alta velocidad y redes 5G.</p>
+                </div>
+
+                <div class="frecuencia">
+                    <h3>60 GHz</h3>
+                    <p>Gran velocidad para distancias cortas.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CARD 2 -->
+
+        <section class="card">
+
+            <h2>
+
+                <i class="fa-solid fa-circle-nodes"></i>
+
+                ¿Qué es la Zona de Fresnel?
+
+            </h2>
+
+            <p>
+
+                La Zona de Fresnel es un área elíptica imaginaria que rodea el
+                trayecto de una señal entre dos antenas.
+
+            </p>
+
+            <p>
+
+                Para garantizar un buen funcionamiento del enlace, se recomienda
+                mantener libre al menos el <strong>60 %</strong> de esta zona.
+
+            </p>
+
+            <img
+                src="/img/antena2.png"
+                class="img-responsive"
+                alt="Zona de Fresnel">
+
+            <div class="destacado">
+
+                <strong>
+
+                    💡 Dato importante
+
+                </strong>
+
+                <br><br>
+
+                Aunque exista visión directa entre antenas,
+                un obstáculo dentro de la Zona de Fresnel puede provocar
+                pérdidas importantes de señal.
+
+            </div>
+
+        </section>
+
+        <!-- CARD 3 -->
+
+        <section class="card">
+
+            <h2>
+
+                <i class="fa-solid fa-route"></i>
+
+                Distancia entre antenas
+
+            </h2>
+
+            <p>
+
+                La distancia influye directamente sobre el tamaño de la
+                Zona de Fresnel y la calidad del enlace.
+
+            </p>
+
+            <ul>
+
+                <li>
+
+                    📍 A mayor distancia,
+                    mayor será el radio de la Zona de Fresnel.
+
+                </li>
+
+                <li>
+
+                    🌳 Árboles, edificios o montañas pueden obstruir la señal.
+
+                </li>
+
+                <li>
+
+                    📡 Es importante verificar siempre la línea de vista
+                    entre ambas antenas.
+
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- CARD 4 -->
+
+        <section class="card">
+
+            <h2>
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Problemas frecuentes
+
+            </h2>
+
+            <div class="problemas">
+
+                <div class="problema">
+
+                    <i class="fa-solid fa-wifi"></i>
+
+                    <h3>Interferencias</h3>
+
+                    <p>
+
+                        Otras redes inalámbricas pueden afectar el rendimiento.
+
+                    </p>
+
+                </div>
+
+                <div class="problema">
+
+                    <i class="fa-solid fa-location-crosshairs"></i>
+
+                    <h3>Mala alineación</h3>
+
+                    <p>
+
+                        Una pequeña desviación puede disminuir considerablemente
+                        la potencia recibida.
+
+                    </p>
+
+                </div>
+
+                <div class="problema">
+
+                    <i class="fa-solid fa-tree"></i>
+
+                    <h3>Obstáculos</h3>
+
+                    <p>
+
+                        Árboles, edificios y lluvia intensa degradan la señal.
+
+                    </p>
+
+                </div>
+
+                <div class="problema">
+
+                    <i class="fa-solid fa-ruler-combined"></i>
+
+                    <h3>Mal cálculo</h3>
+
+                    <p>
+
+                        Un error en la distancia o la altura puede afectar
+                        toda la planificación del enlace.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CARD 5 -->
+
+        <section class="card">
+
+            <h2>
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                Conclusión
+
+            </h2>
+
+            <p>
+
+                El cálculo de la Zona de Fresnel es fundamental para diseñar
+                enlaces inalámbricos confiables.
+
+            </p>
+
+            <p>
+
+                Mantener despejada esta zona mejora la calidad de la señal,
+                reduce pérdidas y aumenta la estabilidad de la comunicación.
+
+            </p>
+
+        </section>
+
     </main>
-  </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+
+            <strong>Calculadora de Zona de Fresnel</strong>
+
+        </p>
+
+        <p>
+
+            Trabajo Práctico Individual
+
+        </p>
+
+        <p>
+
+            Desarrollado por <strong>Alejandro Quiroga</strong>
+
+        </p>
+
+        <p>
+
+            © 2026
+
+        </p>
+
+    </footer>
 
 </body>
+
 </html>

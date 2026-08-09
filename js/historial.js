@@ -1,24 +1,45 @@
- // cargar historial desde localStorage y mostrar en la tabla
-  const historial = JSON.parse(localStorage.getItem("historialFresnel")) || [];
-  const cuerpoTabla = document.querySelector("#tablaHistorial tbody");
+const historial = JSON.parse(localStorage.getItem("historialFresnel")) || [];
 
-  cuerpoTabla.innerHTML = ""; //limpia cualquier fila vacía por defecto
+const cuerpoTabla = document.querySelector("#tablaHistorial tbody");
+const sinDatos = document.getElementById("sinDatos");
 
-  historial.forEach(item => {
-    const fila = document.createElement("tr");
+cuerpoTabla.innerHTML = "";
 
-    const tdDistancia = document.createElement("td");
-    tdDistancia.textContent = item.distancia;
+if (historial.length === 0) {
 
-    const tdFrecuencia = document.createElement("td");
-    tdFrecuencia.textContent = item.frecuencia;
+    document.querySelector(".tabla-responsive").style.display = "none";
+    sinDatos.style.display = "flex";
 
-    const tdResultado = document.createElement("td");
-    tdResultado.textContent = `${item.resultado} m`;
+} else {
 
-    fila.appendChild(tdDistancia);
-    fila.appendChild(tdFrecuencia);
-    fila.appendChild(tdResultado);
+    sinDatos.style.display = "none";
 
-    cuerpoTabla.appendChild(fila);
-  });
+    historial.forEach((item, index) => {
+
+        const fila = document.createElement("tr");
+
+        fila.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${item.distancia} km</td>
+            <td>${item.frecuencia} GHz</td>
+            <td>${item.resultado} m</td>
+            <td>${item.fecha || "-"}</td>
+        `;
+
+        cuerpoTabla.appendChild(fila);
+
+    });
+
+}
+
+function limpiarHistorial() {
+
+    if (confirm("¿Desea eliminar todo el historial?")) {
+
+        localStorage.removeItem("historialFresnel");
+
+        location.reload();
+
+    }
+
+}

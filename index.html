@@ -1,91 +1,461 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Zona de Fresnel</title> 
-  <link rel="stylesheet" href="/style/calculadora.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Zona de Fresnel</title>
+
+    <link rel="stylesheet" href="style/calculadora.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
+
 <body>
-  <nav class="navbar">
-    <ul>
-      <li><a href="index.html" class="activo">Calculadora</a></li>
-      <li><a href="historial.html">Historial</a></li>
-      <li><a href="informacion.html">Información</a></li>
-    </ul>
-  </nav>
-  
-  <h1>Calculadora de Zona de Fresnel por <span style="color: red;">Milena Sivit</span> </h1>
-  <div class="contenedor">
-    <div class="formulario">
-      <label>Distancia (km): <input type="number" id="distancia" step="any"></label><br>
-      <label>Frecuencia (GHz): <input type="number" id="frecuencia" step="any"></label><br>
-      <button onclick="calcularFresnel()">Calcular</button>
-      <div class="resultado" id="resultado"></div>
-    </div>
-  
-    <div class="imagen">
-      <h3>Fórmula utilizada</h3>
-      <img src="/img/formula.png" alt="Fórmula Fresnel">
-    </div>
-  </div>
 
-  <div class="tituloTabla">
-    <h2>Detalle sobre frecuencias</h2>
-  </div>
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html" class="activo">Calculadora</a></li>
+            <li><a href="historial.html">Historial</a></li>
+            <li><a href="informacion.html">Información</a></li>
+        </ul>
+    </nav>
 
-  <table id="tablaFrecuencias">
-    <thead>
-      <tr>
-        <th>Frecuencia (GHz)</th>
-        <th>Aplicacion principal</th>
-      </tr>
-    </thead>
-    <tbody>
-        <tr>
-          <td>0.9</td>
-          <td>Redes GSM antiguas, RFID, radioaficionados</td>
-        </tr>
-        <tr>
-          <td>1.8</td>
-          <td>GSM(2G), algunas bandas de 4G</td>
-        </tr>
-        <tr>
-          <td>2.4</td>
-          <td>Wi-Fi(802.11b/g/n)</td>
-        </tr>
-        <tr>
-          <td>3.5</td>
-          <td>Bandas de 5G (NSA/SA), WiMAX</td>
-        </tr>
-        <tr>
-          <td>5.0</td>
-          <td>Wi-Fi (802.11a/n/ac/ax), menos interferencia</td>
-        </tr>
-        <tr>
-          <td>5.8</td>
-          <td>Wi-Fi extendido</td>
-        </tr>
-        <tr>
-          <td>6.0</td>
-          <td>Wi-Fi 6E (nueva banda con menos congestión)</td>
-        </tr>
-        <tr>
-          <td>24</td>
-          <td>5G mmWave (alta velocidad, corto alcance)</td>
-        </tr>
-        <tr>
-          <td>28</td>
-          <td>Enlaces de microondas punto a punto, 5G mmWave</td>
-        </tr>
-        <tr>
-          <td>60</td>
-          <td>WiGig (Wi-Fi 802.11ad), redes de alta velocidad</td>
-        </tr>
-    </tbody>
-  </table>
+    <header class="encabezado">
 
-  <script src="/js/calculadora.js"></script>
-  
- 
+        <h1>
+            <i class="fa-solid fa-tower-broadcast"></i>
+            Calculadora de Zona de Fresnel
+        </h1>
+
+        <p class="descripcion">
+            Calculá fácilmente el radio de la primera zona de Fresnel.
+            Solo ingresá la distancia y la frecuencia del enlace.
+        </p>
+
+        <p class="autor">
+            <strong>Desarrollado por Alejandro Quiroga</strong>
+        </p>
+
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="contenedor">
+
+        <!-- Formulario -->
+        <section class="card formulario">
+
+            <h2><i class="fa-solid fa-calculator"></i> Datos del cálculo</h2>
+
+            <label for="distancia">
+                <i class="fa-solid fa-ruler-horizontal"></i>
+                Distancia (km)
+            </label>
+
+            <input
+                type="text"
+                id="distancia"
+                placeholder="Ej: 10.5 o 10,5">
+
+            <label for="frecuencia">
+                <i class="fa-solid fa-wifi"></i>
+                Frecuencia (GHz)
+            </label>
+
+            <input
+                type="text"
+                id="frecuencia"
+                placeholder="Ej: 5.8 o 5,8">
+
+            <div class="ejemplo">
+                <strong>Ejemplo:</strong><br>
+                Distancia: <b>12 km</b><br>
+                Frecuencia: <b>5.8 GHz</b>
+            </div>
+
+            <div class="botones">
+
+                <button onclick="calcularFresnel()">
+                    <i class="fa-solid fa-play"></i>
+                    Calcular
+                </button>
+
+                <button class="limpiar" onclick="limpiarFormulario()">
+                    <i class="fa-solid fa-eraser"></i>
+                    Limpiar
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Resultado -->
+        <section class="card resultadoCard">
+
+            <h2>
+                <i class="fa-solid fa-chart-line"></i>
+                Resultado
+            </h2>
+
+            <div id="resultado" class="resultado">
+                Esperando cálculo...
+            </div>
+
+        </section>
+
+        <!-- Fórmula -->
+        <section class="card formula">
+
+            <h2>
+                <i class="fa-solid fa-square-root-variable"></i>
+                Fórmula utilizada
+            </h2>
+
+            <img
+                src="img/formula.png"
+                alt="Fórmula de Zona de Fresnel">
+
+            <p>
+                La calculadora utiliza la fórmula estándar para obtener
+                el radio de la primera zona de Fresnel.
+            </p>
+
+        </section>
+
+<!-- Simulación del enlace -->
+        <section class="card simulacion">
+
+            <h2>
+                <i class="fa-solid fa-tower-cell"></i>
+                Simulación del Enlace
+            </h2>
+
+            <p class="simTexto">
+                Modificá las antenas y el obstáculo para analizar el despeje de la primera zona de Fresnel.
+            </p>
+
+            <div class="escena">
+
+                <svg id="simuladorSVG" viewBox="0 0 900 320">
+
+                    <line
+                        id="suelo"
+                        x1="40"
+                        y1="270"
+                        x2="860"
+                        y2="270"
+                        stroke="#4b5563"
+                        stroke-width="4"
+                    />
+
+                    <g id="antenaTransmisora">
+
+                        <line
+                            id="antenaTorreIzquierda"
+                            x1="100"
+                            y1="270"
+                            x2="100"
+                            y2="69"
+                            stroke="#374151"
+                            stroke-width="8"
+                        />
+
+                        <circle
+                            id="antenaCabezaIzquierda"
+                            cx="100"
+                            cy="59"
+                            r="12"
+                            fill="#2563eb"
+                        />
+
+                        <path
+                            id="ondaIzquierda1"
+                            d="M90 59 Q100 44 110 59"
+                            stroke="#60a5fa"
+                            stroke-width="3"
+                            fill="none"
+                        />
+
+                        <path
+                            id="ondaIzquierda2"
+                            d="M84 59 Q100 31 116 59"
+                            stroke="#93c5fd"
+                            stroke-width="3"
+                            fill="none"
+                        />
+
+                    </g>
+
+
+                    <g id="antenaReceptora">
+
+                        <line
+                            id="antenaTorreDerecha"
+                            x1="800"
+                            y1="270"
+                            x2="800"
+                            y2="69"
+                            stroke="#374151"
+                            stroke-width="8"
+                        />
+
+                        <circle
+                            id="antenaCabezaDerecha"
+                            cx="800"
+                            cy="59"
+                            r="12"
+                            fill="#2563eb"
+                        />
+
+                        <path
+                            id="ondaDerecha1"
+                            d="M790 59 Q800 44 810 59"
+                            stroke="#60a5fa"
+                            stroke-width="3"
+                            fill="none"
+                        />
+
+                        <path
+                            id="ondaDerecha2"
+                            d="M784 59 Q800 31 816 59"
+                            stroke="#93c5fd"
+                            stroke-width="3"
+                            fill="none"
+                        />
+
+                    </g>
+
+
+                    <line
+                        id="lineaEnlace"
+                        x1="100"
+                        y1="70"
+                        x2="800"
+                        y2="70"
+                        stroke="#64748b"
+                        stroke-dasharray="8 8"
+                        stroke-width="3"
+                    />
+
+
+                    <ellipse
+                        id="fresnel"
+                        cx="450"
+                        cy="70"
+                        rx="320"
+                        ry="45"
+                        fill="rgba(37,99,235,.18)"
+                        stroke="#2563eb"
+                        stroke-width="3"
+                    />
+
+                    <rect
+                        id="obstaculo"
+                        x="438"
+                        y="240"
+                        width="24"
+                        height="30"
+                        fill="#16a34a"
+                    />
+
+
+                    <text
+                        id="textoFresnel"
+                        x="450"
+                        y="30"
+                        text-anchor="middle"
+                        font-size="20"
+                        fill="#1e3a8a"
+                        font-weight="bold"
+                    >
+                        Zona de Fresnel
+                    </text>
+
+                </svg>
+            </div>
+
+
+            <div class="controlObstaculo">
+
+                <label for="alturaObstaculo">
+                    <i class="fa-solid fa-tree"></i>
+                    Altura del obstáculo (metros)
+                </label>
+
+                <input
+                    type="range"
+                    id="alturaObstaculo"
+                    min="0"
+                    max="60"
+                    value="10">
+
+                <span id="valorObstaculo">10 m</span>
+
+            </div>
+
+
+            <div class="controlObstaculo">
+
+                <label for="posicionObstaculo">
+                    <i class="fa-solid fa-arrows-left-right"></i>
+                    Posición del obstáculo
+                </label>
+
+                <input
+                    type="range"
+                    id="posicionObstaculo"
+                    min="0"
+                    max="100"
+                    value="50">
+
+                <span id="valorPosicionObstaculo">
+                    Centro del enlace
+                </span>
+
+            </div>
+
+
+            <div class="controlObstaculo">
+
+                <label for="alturaAntenaIzquierda">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                    Altura antena transmisora (metros)
+                </label>
+
+                <input
+                    type="range"
+                    id="alturaAntenaIzquierda"
+                    min="20"
+                    max="80"
+                    value="67">
+
+                <span id="valorAntenaIzquierda">67 m</span>
+
+            </div>
+
+
+            <div class="controlObstaculo">
+
+                <label for="alturaAntenaDerecha">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                    Altura antena receptora (metros)
+                </label>
+
+                <input
+                    type="range"
+                    id="alturaAntenaDerecha"
+                    min="20"
+                    max="80"
+                    value="67">
+
+                <span id="valorAntenaDerecha">67 m</span>
+
+            </div>
+
+
+            <div id="estadoEnlace" class="estado bueno">
+
+                🟢 El enlace cumple con el despeje recomendado.
+
+            </div>
+
+        </section>
+
+
+
+    </main>
+
+
+
+    <!-- Tabla -->
+    <section class="tabla">
+
+        <h2>
+            <i class="fa-solid fa-signal"></i>
+            Frecuencias más utilizadas
+        </h2>
+
+        <table id="tablaFrecuencias">
+
+            <thead>
+                <tr>
+                    <th>Frecuencia (GHz)</th>
+                    <th>Aplicación principal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>0.9</td>
+                    <td>Redes GSM antiguas, RFID, radioaficionados</td>
+                </tr>
+
+                <tr>
+                    <td>1.8</td>
+                    <td>GSM (2G), algunas bandas de 4G</td>
+                </tr>
+
+                <tr>
+                    <td>2.4</td>
+                    <td>Wi-Fi (802.11 b/g/n)</td>
+                </tr>
+
+                <tr>
+                    <td>3.5</td>
+                    <td>5G, WiMAX</td>
+                </tr>
+
+                <tr>
+                    <td>5.0</td>
+                    <td>Wi-Fi (802.11 a/n/ac/ax)</td>
+                </tr>
+
+                <tr>
+                    <td>5.8</td>
+                    <td>Enlaces inalámbricos punto a punto</td>
+                </tr>
+
+                <tr>
+                    <td>6</td>
+                    <td>Wi-Fi 6E</td>
+                </tr>
+
+                <tr>
+                    <td>24</td>
+                    <td>5G mmWave</td>
+                </tr>
+
+                <tr>
+                    <td>28</td>
+                    <td>Microondas y 5G</td>
+                </tr>
+
+                <tr>
+                    <td>60</td>
+                    <td>WiGig (802.11ad)</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!-- Pie -->
+    <footer class="footer">
+
+        <p>
+            Trabajo Práctico Individual - Calculadora de Zona de Fresnel
+        </p>
+
+        <p>
+            © 2026 | Alejandro Quiroga
+        </p>
+
+    </footer>
+
+    <script src="js/calculadora.js"></script>
+
 </body>
 </html>

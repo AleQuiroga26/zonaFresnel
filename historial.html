@@ -1,43 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Historial frecuencias</title>
-  <link rel="stylesheet" href="/style/historial.css">
-</head>
-<body>
-  <nav class="navbar">
-    <ul>
-      <li><a href="index.html">Calculadora</a></li>
-      <li><a href="historial.html" class="activo">Historial</a></li>
-      <li><a href="informacion.html">Información</a></li>
-    </ul>
-  </nav>
+<html lang="es">
 
-  <div class="contenedor">
-    <h1>Historial de resultados</h1>
-  
-    <div class="tabla-responsive">
-      <table id="tablaHistorial">
-        <thead>
-          <tr>
-            <th>Distancia (km)</th>
-            <th>Frecuencia (GHz)</th>
-            <th>Resultado</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-  
-  <script src="/js/historial.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial - Zona de Fresnel</title>
+
+    <link rel="stylesheet" href="/style/historial.css">
+
+    <!-- Iconos -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Calculadora</a></li>
+            <li><a href="historial.html" class="activo">Historial</a></li>
+            <li><a href="informacion.html">Información</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+
+    <header class="encabezado">
+
+        <h1>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Historial de Cálculos
+        </h1>
+
+        <p>
+            Aquí se almacenan todos los cálculos realizados con la calculadora
+            de Zona de Fresnel. Los datos permanecen guardados en el navegador
+            hasta que decidas eliminarlos.
+        </p>
+
+    </header>
+
+    <!-- ================= CONTENIDO ================= -->
+
+    <main class="contenedor">
+
+        <div class="acciones">
+
+            <button onclick="limpiarHistorial()">
+                <i class="fa-solid fa-trash"></i>
+                Borrar historial
+            </button>
+
+        </div>
+
+        <div class="tabla-responsive">
+
+            <table id="tablaHistorial">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>
+                            <i class="fa-solid fa-ruler-horizontal"></i>
+                            Distancia
+                        </th>
+
+                        <th>
+                            <i class="fa-solid fa-wifi"></i>
+                            Frecuencia
+                        </th>
+
+                        <th>
+                            <i class="fa-solid fa-chart-line"></i>
+                            Resultado
+                        </th>
+
+                        <th>
+                            <i class="fa-solid fa-calendar-days"></i>
+                            Fecha
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <!-- Se llena automáticamente desde historial.js -->
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Mensaje cuando no hay registros -->
+
+        <div class="sinDatos" id="sinDatos">
+
+            <i class="fa-regular fa-folder-open"></i>
+
+            <h2>No hay cálculos registrados</h2>
+
+            <p>
+                Cuando realices un cálculo desde la calculadora,
+                aparecerá automáticamente en esta tabla.
+            </p>
+
+            <br>
+
+            <a href="index.html">
+
+                <button>
+
+                    <i class="fa-solid fa-calculator"></i>
+
+                    Ir a la Calculadora
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <p>
+            <strong>Calculadora de Zona de Fresnel</strong>
+        </p>
+
+        <p>
+            Trabajo Práctico Individual
+        </p>
+
+        <p>
+            Desarrollado por <strong>Alejandro Quiroga</strong>
+        </p>
+
+        <p>
+            © 2026
+        </p>
+
+    </footer>
+
+    <script src="/js/historial.js"></script>
+
 </body>
+
 </html>
