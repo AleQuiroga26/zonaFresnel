@@ -1,4 +1,3 @@
-
 const elipse = document.getElementById("fresnel");
 const obstaculo = document.getElementById("obstaculo");
 
@@ -81,15 +80,34 @@ if (!lineaEnlace) {
 
 }
 
+
 let ultimoRadio = 0;
 
 let ultimaDistancia = 0;
 
 let ultimaFrecuencia = 0;
 
-let alturaRealIzquierda = 30;
 
-let alturaRealDerecha = 30;
+// ============================================================
+// CORRECCIÓN:
+// Tomamos la altura inicial directamente desde los sliders.
+// En tu HTML ambos sliders empiezan en 67 m.
+// ============================================================
+
+let alturaRealIzquierda =
+    alturaAntenaIzquierda
+        ? Number(alturaAntenaIzquierda.value)
+        : 30;
+
+let alturaRealDerecha =
+    alturaAntenaDerecha
+        ? Number(alturaAntenaDerecha.value)
+        : 30;
+
+
+// ============================================================
+// Configuración visual
+// ============================================================
 
 const SUELO_Y = 270;
 
@@ -103,6 +121,9 @@ const ESCALA_METROS =
     3;
 
 
+// ============================================================
+// Slider altura del obstáculo
+// ============================================================
 
 if (slider) {
 
@@ -132,6 +153,10 @@ if (slider) {
 }
 
 
+// ============================================================
+// Slider posición del obstáculo
+// ============================================================
+
 if (posicionSlider) {
 
     posicionSlider.addEventListener(
@@ -144,6 +169,11 @@ if (posicionSlider) {
     );
 
 }
+
+
+// ============================================================
+// Slider antena izquierda
+// ============================================================
 
 if (alturaAntenaIzquierda) {
 
@@ -172,6 +202,11 @@ if (alturaAntenaIzquierda) {
 
 }
 
+
+// ============================================================
+// Slider antena derecha
+// ============================================================
+
 if (alturaAntenaDerecha) {
 
     alturaAntenaDerecha.addEventListener(
@@ -199,6 +234,11 @@ if (alturaAntenaDerecha) {
 
 }
 
+
+// ============================================================
+// CALCULAR FRESNEL
+// ============================================================
+
 function calcularFresnel() {
 
     const distanciaElemento =
@@ -221,6 +261,7 @@ function calcularFresnel() {
 
     }
 
+
     const distanciaTexto =
         distanciaElemento.value
             .trim()
@@ -231,6 +272,7 @@ function calcularFresnel() {
         frecuenciaElemento.value
             .trim()
             .replace(",", ".");
+
 
     const expresion =
         /^\d+(\.\d+)?$/;
@@ -277,9 +319,11 @@ function calcularFresnel() {
 
     }
 
+
     const F1 =
         8.656 *
         Math.sqrt(d / f);
+
 
     const resultado =
         Math.trunc(F1 * 100) / 100;
@@ -293,6 +337,7 @@ function calcularFresnel() {
 
     ultimaFrecuencia =
         f;
+
 
     resultadoElemento.innerHTML = `
         📡
@@ -318,6 +363,7 @@ function calcularFresnel() {
     actualizarFresnel();
 
     actualizarEstado();
+
 
     const fecha =
         new Date().toLocaleString("es-AR");
@@ -350,6 +396,11 @@ function calcularFresnel() {
     );
 
 }
+
+
+// ============================================================
+// ACTUALIZAR ANTENAS
+// ============================================================
 
 function actualizarAntenas() {
 
@@ -392,6 +443,7 @@ function actualizarAntenas() {
 
     }
 
+
     if (cabezaIzquierda) {
 
         cabezaIzquierda.setAttribute(
@@ -405,6 +457,7 @@ function actualizarAntenas() {
         );
 
     }
+
 
     const yDerecha =
         SUELO_Y -
@@ -450,6 +503,7 @@ function actualizarAntenas() {
 
     }
 
+
     actualizarOndas(
         yIzquierda,
         yDerecha
@@ -458,6 +512,11 @@ function actualizarAntenas() {
     actualizarLineaEnlace();
 
 }
+
+
+// ============================================================
+// ACTUALIZAR ONDAS
+// ============================================================
 
 function actualizarOndas(
     yIzquierda,
@@ -479,6 +538,7 @@ function actualizarOndas(
         );
 
     }
+
 
     if (ondaIzquierda2) {
 
@@ -532,6 +592,11 @@ function actualizarOndas(
 
 }
 
+
+// ============================================================
+// ACTUALIZAR LÍNEA DE ENLACE
+// ============================================================
+
 function actualizarLineaEnlace() {
 
     if (!lineaEnlace)
@@ -576,6 +641,11 @@ function actualizarLineaEnlace() {
 
 }
 
+
+// ============================================================
+// ALTURA DE LA LÍNEA EN EL OBSTÁCULO
+// ============================================================
+
 function obtenerAlturaLineaEnMetros() {
 
     if (!posicionSlider)
@@ -586,7 +656,6 @@ function obtenerAlturaLineaEnMetros() {
         Number(posicionSlider.value);
 
 
-   
     const alturaLinea =
         alturaRealIzquierda +
         (
@@ -602,6 +671,11 @@ function obtenerAlturaLineaEnMetros() {
     return alturaLinea;
 
 }
+
+
+// ============================================================
+// RADIO LOCAL DE FRESNEL
+// ============================================================
 
 function obtenerRadioLocal() {
 
@@ -642,6 +716,7 @@ function obtenerRadioLocal() {
 
     }
 
+
     const radio =
         17.32 *
         Math.sqrt(
@@ -664,11 +739,14 @@ function obtenerRadioLocal() {
 }
 
 
+// ============================================================
+// ACTUALIZAR ZONA DE FRESNEL
+// ============================================================
+
 function actualizarFresnel() {
 
     if (!elipse)
         return;
-
 
 
     const yIzquierda =
@@ -724,7 +802,6 @@ function actualizarFresnel() {
     }
 
 
-
     let ry =
         radio *
         ESCALA_METROS;
@@ -748,7 +825,6 @@ function actualizarFresnel() {
         );
 
 
-   
     elipse.setAttribute(
         "cx",
         CENTRO_X
@@ -780,6 +856,11 @@ function actualizarFresnel() {
 
 }
 
+
+// ============================================================
+// POSICIÓN DEL OBSTÁCULO
+// ============================================================
+
 function actualizarPosicionObstaculo() {
 
     if (
@@ -794,6 +875,7 @@ function actualizarPosicionObstaculo() {
 
     const porcentaje =
         Number(posicionSlider.value);
+
 
     const x =
         X_IZQUIERDA +
@@ -811,6 +893,7 @@ function actualizarPosicionObstaculo() {
         "x",
         x - 12
     );
+
 
     if (valorPosicion) {
 
@@ -841,6 +924,11 @@ function actualizarPosicionObstaculo() {
     actualizarEstado();
 
 }
+
+
+// ============================================================
+// ACTUALIZAR OBSTÁCULO
+// ============================================================
 
 function actualizarObstaculo() {
 
@@ -877,10 +965,16 @@ function actualizarObstaculo() {
 
 }
 
+
+// ============================================================
+// ESTADO DEL ENLACE
+// ============================================================
+
 function actualizarEstado() {
 
     if (!estadoEnlace)
         return;
+
 
     if (
         ultimoRadio <= 0 ||
@@ -891,8 +985,10 @@ function actualizarEstado() {
         estadoEnlace.className =
             "estado bueno";
 
+
         estadoEnlace.innerHTML =
             "ℹ️ Realizá un cálculo para analizar el enlace.";
+
 
         if (obstaculo) {
 
@@ -907,10 +1003,12 @@ function actualizarEstado() {
 
     }
 
+
     const alturaObstaculo =
         slider
             ? Number(slider.value)
             : 0;
+
 
     const alturaLinea =
         obtenerAlturaLineaEnMetros();
@@ -926,13 +1024,16 @@ function actualizarEstado() {
 
     }
 
+
     const despeje =
         alturaLinea -
         alturaObstaculo;
 
+
     const despejeRecomendado =
         radioLocal *
         0.60;
+
 
     let porcentajeDespeje =
         (
@@ -944,6 +1045,7 @@ function actualizarEstado() {
 
     if (porcentajeDespeje > 100)
         porcentajeDespeje = 100;
+
 
     if (
         despeje >=
@@ -1088,9 +1190,15 @@ function actualizarEstado() {
 
     }
 
+
     actualizarFresnel();
 
 }
+
+
+// ============================================================
+// LIMPIAR FORMULARIO
+// ============================================================
 
 function limpiarFormulario() {
 
@@ -1119,11 +1227,13 @@ function limpiarFormulario() {
 
     }
 
+
     ultimoRadio = 0;
 
     ultimaDistancia = 0;
 
     ultimaFrecuencia = 0;
+
 
     if (slider) {
 
@@ -1138,6 +1248,7 @@ function limpiarFormulario() {
             "10 m";
 
     }
+
 
     if (obstaculo) {
 
@@ -1163,11 +1274,13 @@ function limpiarFormulario() {
 
     }
 
+
     if (posicionSlider) {
 
         posicionSlider.value = 50;
 
     }
+
 
     if (valorPosicion) {
 
@@ -1176,6 +1289,9 @@ function limpiarFormulario() {
 
     }
 
+
+    // Mantengo el comportamiento original:
+    // al limpiar, las antenas vuelven a 30 m.
     alturaRealIzquierda = 30;
 
     alturaRealDerecha = 30;
@@ -1196,6 +1312,7 @@ function limpiarFormulario() {
 
     }
 
+
     if (valorAntenaIzquierda) {
 
         valorAntenaIzquierda.textContent =
@@ -1203,12 +1320,14 @@ function limpiarFormulario() {
 
     }
 
+
     if (valorAntenaDerecha) {
 
         valorAntenaDerecha.textContent =
             "30 m";
 
     }
+
 
     actualizarAntenas();
 
@@ -1224,6 +1343,7 @@ function limpiarFormulario() {
         estadoEnlace.className =
             "estado bueno";
 
+
         estadoEnlace.innerHTML =
             "ℹ️ Realizá un cálculo para analizar el enlace.";
 
@@ -1237,6 +1357,11 @@ function limpiarFormulario() {
     }
 
 }
+
+
+// ============================================================
+// ENTER EN DISTANCIA
+// ============================================================
 
 const distanciaInput =
     document.getElementById("distancia");
@@ -1263,6 +1388,10 @@ if (distanciaInput) {
 }
 
 
+// ============================================================
+// ENTER EN FRECUENCIA
+// ============================================================
+
 if (frecuenciaInput) {
 
     frecuenciaInput.addEventListener(
@@ -1279,6 +1408,11 @@ if (frecuenciaInput) {
     );
 
 }
+
+
+// ============================================================
+// INICIALIZACIÓN
+// ============================================================
 
 actualizarAntenas();
 
